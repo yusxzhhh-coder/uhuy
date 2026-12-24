@@ -31,7 +31,7 @@ const DAFTAR_MAP = [
         tag: ["Roleplay", "Hardcore", "Voice Chat"],
         foto: "images/map3.jpg",
         playerOnline: "227 Online",
-        urlPrivateServer: "https://roblox.com.ms/games/130998040525296/Very-weird-game-UPDATE?privateServerLinkCode=22821107034477833175975072009363",
+        urlPrivateServer: "https://www.roblox.com.pt/games/14153443454/Meet-a-neko?privateServerLinkCode=86575085661725374960599628140936",
         deskripsi: "A map where you are free to create copies of female avatars, and you can do whatever you like with those copies."
     }
 ];
