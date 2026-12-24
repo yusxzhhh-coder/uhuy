@@ -300,31 +300,67 @@
     </footer>
 
     <!-- =========================================================
-         ROBLOX MAP LAUNCHER MODAL
+         ROBLOX IN-APP WEBVIEW MODAL (SEPERTI DI FOTO)
     ========================================================== -->
-    <div id="mapLaunchModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="w-full max-w-md rounded-3xl bg-roblox-card border border-roblox-border p-6 shadow-2xl space-y-5 relative">
-            <div class="flex items-start justify-between gap-3">
-                <div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Ready to Join Server</span>
-                    <h3 id="modalMapTitle" class="text-xl font-extrabold text-white mt-0.5">Map Name</h3>
-                    <p id="modalMapMeta" class="text-xs text-emerald-400 font-medium mt-1">Online</p>
+    <div id="mapLaunchModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-md transition-opacity duration-300">
+        <!-- Browser Window Frame -->
+        <div class="w-full max-w-[920px] rounded-2xl overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.85)] border border-white/10 bg-[#1f2023] flex flex-col max-h-[90vh]">
+            
+            <!-- Top Browser Tab Strip -->
+            <div class="flex items-center justify-between px-3 pt-2 bg-[#1a1b1e] select-none">
+                <div class="flex items-center gap-2 bg-[#2b2d31] text-zinc-100 text-xs font-medium px-3.5 py-2 rounded-t-xl w-44 sm:w-52 justify-between shadow-sm">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="w-4 h-4 rounded-[3px] bg-white text-[#1a1b1e] flex items-center justify-center shrink-0">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M5.164 0L.16 18.928L18.836 24L23.84 5.072L5.164 0ZM14.023 15.208L8.792 13.785L10.215 8.554L15.446 9.977L14.023 15.208Z"/>
+                            </svg>
+                        </span>
+                        <span class="truncate text-[12px]">Roblox</span>
+                    </div>
+                    <button onclick="closeMapModal()" class="text-zinc-400 hover:text-white transition-colors text-[11px] leading-none cursor-pointer" title="Close">✕</button>
                 </div>
-                <button onclick="closeMapModal()" class="w-8 h-8 rounded-full bg-roblox-surface hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-sm font-bold transition-colors cursor-pointer">
-                    ✕
+            </div>
+
+            <!-- Browser Address Bar -->
+            <div class="flex items-center gap-2.5 sm:gap-3 px-3 py-2 bg-[#2b2d31] border-b border-black/30">
+                <!-- Nav Arrows & Reload -->
+                <div class="hidden sm:flex items-center gap-2 text-zinc-400">
+                    <button type="button" onclick="closeMapModal()" class="p-1 hover:text-white transition-colors cursor-pointer" title="Back">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button type="button" class="p-1 opacity-40 cursor-default" title="Forward">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                    <button type="button" onclick="copyPrivateServer(document.getElementById('modalAddressUrl').textContent)" class="p-1 hover:text-white transition-colors cursor-pointer" title="Copy URL">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    </button>
+                </div>
+
+                <!-- URL Input Pill -->
+                <div class="flex-1 min-w-0 flex items-center gap-2 bg-[#1c1d20] text-zinc-300 text-xs px-3.5 py-1.5 rounded-full border border-white/5">
+                    <svg class="w-3.5 h-3.5 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                    <span id="modalAddressUrl" class="truncate font-sans text-[12px] text-zinc-200 select-all">roblox.com/games/...</span>
+                </div>
+
+                <!-- Close X Button -->
+                <button onclick="closeMapModal()" class="p-1.5 text-zinc-400 hover:text-white transition-colors cursor-pointer" title="Close Browser">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
 
-            <div class="flex flex-col gap-2.5 pt-1">
-                <a id="robloxExternalUrlBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-2xl bg-zinc-100 hover:bg-white text-zinc-900 font-bold text-sm text-center transition-all shadow-lg flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4 text-zinc-900" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M5.164 0L.16 18.928L18.836 24L23.84 5.072L5.164 0ZM14.023 15.208L8.792 13.785L10.215 8.554L15.446 9.977L14.023 15.208Z"/>
-                    </svg>
-                    <span>Open & Play on Roblox</span>
-                </a>
-                <button onclick="closeMapModal()" class="w-full py-2.5 px-4 rounded-2xl bg-roblox-surface hover:bg-zinc-700/80 text-zinc-300 font-semibold text-xs transition-all cursor-pointer">
-                    Cancel
-                </button>
+            <!-- White Roblox Webview Body -->
+            <div class="bg-white text-[#191b1d] overflow-hidden flex-1 relative min-h-[450px] sm:min-h-[540px]">
+                <iframe
+                    id="webviewIframe"
+                    src="about:blank"
+                    class="w-full h-full min-h-[450px] sm:min-h-[540px] border-0 bg-white"
+                    sandbox="allow-scripts allow-same-origin allow-forms"
+                    allow="fullscreen; autoplay; clipboard-write"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Roblox Webview">
+                </iframe>
             </div>
         </div>
     </div>
@@ -409,6 +445,8 @@
                 const safeUrl = mapUrl.replace(/'/g, "\\'");
                 const safeOnline = mapOnline.replace(/'/g, "\\'");
                 const safeTag = primaryTag.replace(/'/g, "\\'");
+                const safePhoto = mapPhoto.replace(/'/g, "\\'");
+                const safeDesc = mapDesc.replace(/'/g, "\\'");
                 const fallbackImg = `https://placehold.co/800x500/27272A/ffffff?text=${encodeURIComponent(mapName)}`;
 
                 const isFullBento = (idx === mapsList.length - 1 && mapsList.length % 2 === 1);
@@ -445,7 +483,7 @@
                                 </div>
 
                                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                                    <button onclick="openMapModal('${safeName}', '${safeUrl}', '${safeOnline}', '${safeTag}')" class="bg-zinc-100 hover:bg-white text-zinc-900 font-bold text-xs py-2.5 px-5 rounded-2xl transition-all duration-300 shadow-lg hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer">
+                                    <button onclick="openMapModalByIndex(${idx})" class="bg-zinc-100 hover:bg-white text-zinc-900 font-bold text-xs py-2.5 px-5 rounded-2xl transition-all duration-300 shadow-lg hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer">
                                         <span>▶ Play Map Now</span>
                                     </button>
                                 </div>
@@ -484,7 +522,7 @@
                         </div>
 
                         <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-2">
-                            <button onclick="openMapModal('${safeName}', '${safeUrl}', '${safeOnline}', '${safeTag}')" class="w-full bg-zinc-100 hover:bg-white text-zinc-900 font-bold text-xs py-2.5 px-5 rounded-2xl transition-all duration-300 shadow-lg hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer">
+                            <button onclick="openMapModalByIndex(${idx})" class="w-full bg-zinc-100 hover:bg-white text-zinc-900 font-bold text-xs py-2.5 px-5 rounded-2xl transition-all duration-300 shadow-lg hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer">
                                 <span>▶ Play Map</span>
                             </button>
                         </div>
@@ -809,19 +847,69 @@
                 toast.classList.add('translate-y-24', 'opacity-0');
             }, 3000);
         }
+        function openMapModalByIndex(index) {
+            const mapsList = (typeof DAFTAR_MAP !== 'undefined' && Array.isArray(DAFTAR_MAP) && DAFTAR_MAP.length > 0)
+                ? DAFTAR_MAP
+                : FALLBACK_DAFTAR_MAP;
 
-        // 8. Map Launcher Modal Controls
-        function openMapModal(title, mapUrl, status, tag) {
-            document.getElementById('modalMapTitle').textContent = title;
-            document.getElementById('modalMapMeta').textContent = `${status} • ${tag}`;
-            document.getElementById('robloxExternalUrlBtn').href = mapUrl;
+            const map = mapsList[index];
+            if (!map) return;
+
+            const mapName = map.nama || `MAP #0${index + 1}`;
+            const mapUrl = map.urlPrivateServer || '#';
+            const mapOnline = map.playerOnline || 'Online';
+            const mapPhoto = map.foto || `https://placehold.co/800x500/27272A/ffffff?text=${encodeURIComponent(mapName)}`;
+            const mapDesc = map.deskripsi || `Official private server for ${mapName}.`;
+            const mapTags = Array.isArray(map.tag) ? map.tag : (map.tag ? [map.tag] : []);
+            const primaryTag = mapTags[0] || 'Roblox Server';
+
+            openMapModal(mapName, mapUrl, mapOnline, primaryTag, mapPhoto, mapDesc);
+        }
+
+        function openMapModal(title, mapUrl, status, tag, photoUrl, desc) {
+            const addressEl = document.getElementById('modalAddressUrl');
+            if (addressEl) {
+                const displayUrl = (mapUrl || '')
+                    .replace(/^https?:\/\//, '')
+                    .replace(/^[^/]+/, 'roblox.com');
+                addressEl.textContent = displayUrl;
+            }
+
+            const iframe = document.getElementById('webviewIframe');
+            if (iframe) {
+                iframe.src = mapUrl || 'about:blank';
+            }
 
             const modal = document.getElementById('mapLaunchModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
 
+        function switchWebviewTab(tabName) {
+            const tabs = ['about', 'store', 'servers'];
+            tabs.forEach(t => {
+                const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
+                const content = document.getElementById('tabContent' + t.charAt(0).toUpperCase() + t.slice(1));
+                if (!btn || !content) return;
+
+                if (t === tabName) {
+                    btn.classList.add('border-[#191b1d]', 'text-[#191b1d]', 'font-semibold');
+                    btn.classList.remove('border-transparent');
+                    content.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('border-[#191b1d]', 'text-[#191b1d]', 'font-semibold');
+                    btn.classList.add('border-transparent');
+                    content.classList.add('hidden');
+                }
+            });
+        }
+
         function closeMapModal() {
+            const iframe = document.getElementById('webviewIframe');
+            if (iframe) {
+                iframe.src = 'about:blank';
+            }
+
             const modal = document.getElementById('mapLaunchModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
